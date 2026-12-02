@@ -121,7 +121,7 @@ public class WaterJournalDialog extends DialogFragment {
         long user = requireArguments().getLong("user"); String date = requireArguments().getString("date");
         WaterDao dao = new WaterDao(requireContext()); List<WaterLog> logs = dao.getLogsByDate(user, date);
         User profile = new UserDao(requireContext()).getUserById(user);
-        int goal = HydrationGoal.forUserGoal(profile == null ? 0 : profile.getWaterGoalMl()); int total = dao.getDailyTotal(user, date);
+        int goal = HydrationGoal.daily(requireContext(), profile); int total = dao.getDailyTotal(user, date);
         LinearLayout root = page(getString(R.string.figma_water_journal)); LinearLayout body = (LinearLayout) root.getTag();
         android.widget.TextView dateLabel = text((DateTimeUtils.getTodayDate().equals(date) ? getString(R.string.figma_today_prefix) : "") + DateTimeUtils.formatDisplayDate(date), 18, R.color.vita_text_primary, true);
         body.addView(dateLabel);
@@ -283,7 +283,7 @@ public class WaterJournalDialog extends DialogFragment {
         if (!SessionManager.matchesUser(user, new SessionManager(activity).getUserId())) return;
         WaterReminderReceiver.cancel(activity); WaterReminderReceiver.schedule(activity);
         User profile = new UserDao(activity).getUserById(user);
-        if (profile != null && new WaterDao(activity).getDailyTotal(user, DateTimeUtils.getTodayDate()) >= HydrationGoal.forUserGoal(profile.getWaterGoalMl()))
+        if (profile != null && new WaterDao(activity).getDailyTotal(user, DateTimeUtils.getTodayDate()) >= HydrationGoal.daily(activity, profile))
             androidx.core.app.NotificationManagerCompat.from(activity).cancel(9001);
         if (callback != null) callback.run();
         else if (activity instanceof Host) ((Host) activity).onWaterJournalChanged();

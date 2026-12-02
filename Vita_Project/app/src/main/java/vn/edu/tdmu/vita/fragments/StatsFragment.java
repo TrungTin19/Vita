@@ -454,7 +454,7 @@ public class StatsFragment extends Fragment {
         Map<String, Integer> totals = displayedWater;
 
         User user = userDao.getUserById(userId);
-        int goal = HydrationGoal.forUserGoal(user != null ? user.getWaterGoalMl() : 0);
+        int goal = HydrationGoal.daily(requireContext(), user);
         tvWaterGoal.setText(String.format(Locale.getDefault(),
                 getString(R.string.stats_water_reference), goal));
 

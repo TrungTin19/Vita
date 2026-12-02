@@ -228,7 +228,7 @@ public class ReminderFragment extends Fragment {
         if (userId <= 0) return;
 
         User user = userDao.getUserById(userId);
-        waterGoalMl = HydrationGoal.forUserGoal(user != null ? user.getWaterGoalMl() : 0);
+        waterGoalMl = HydrationGoal.daily(requireContext(), user);
         quickAddMl = user != null ? user.getWaterAmount() : 250;
         btnQuickAddWater.setText(getString(R.string.reminder_btn_add_water, quickAddMl));
         TextView adjustment = requireView().findViewById(R.id.tv_water_adjustment);

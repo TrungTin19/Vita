@@ -150,7 +150,7 @@ public class ProfileActivity extends AppCompatActivity {
         tvGender.setText(currentUser.getGender() != null ? currentUser.getGender() : getString(R.string.profile_unknown));
         tvHeight.setText(getString(R.string.profile_height_format, currentUser.getHeightCm()));
         tvBaseWeight.setText(getString(R.string.profile_weight_format, currentUser.getBaseWeightKg()));
-        tvWaterGoal.setText(getString(R.string.profile_water_goal_format, currentUser.getWaterGoalMl()));
+        tvWaterGoal.setText(getString(R.string.profile_water_goal_format, vn.edu.tdmu.vita.utils.HydrationGoal.daily(this, currentUser)));
         ((TextView) findViewById(R.id.tv_profile_water_schedule)).setText(getString(R.string.profile_schedule_summary,
                 getString(R.string.profile_water_schedule, currentUser.getWaterStart(), currentUser.getWaterEnd(), currentUser.getWaterAmount()),
                 currentUser.getWaterTimes().isEmpty() ? getString(R.string.water_every_two_hours)

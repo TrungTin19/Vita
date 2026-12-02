@@ -153,7 +153,8 @@ public class EditProfileActivity extends AppCompatActivity {
             etWeight.setText(String.valueOf(currentUser.getBaseWeightKg()));
         }
         if (currentUser.getWaterGoalMl() > 0) {
-            etWaterGoal.setText(String.valueOf(currentUser.getWaterGoalMl()));
+            int goal = vn.edu.tdmu.vita.utils.HydrationGoal.daily(this, currentUser);
+            etWaterGoal.setText(String.valueOf(goal));
         }
 
         if (currentUser.getGender() != null && !currentUser.getGender().isEmpty()) {

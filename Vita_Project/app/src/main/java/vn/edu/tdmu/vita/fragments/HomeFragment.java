@@ -121,6 +121,10 @@ public class HomeFragment extends Fragment {
             tvBmiInfo.setText(String.format(Locale.getDefault(),
                     getString(R.string.home_bmi_info_format), height, weight, suffix));
             if (!isInitial) tvBmiInfo.append("\n" + vn.edu.tdmu.vita.utils.HealthDisplay.measurementLabel(requireContext(), healthDao.getLatestWeightRecord(userId)));
+            int mucNuoc = vn.edu.tdmu.vita.utils.HydrationGoal.fromCategory(result.getCategory());
+            if (mucNuoc > 0) {
+                tvBmiInfo.append("\nMục tiêu nước theo BMI: " + mucNuoc + " ml/ngày");
+            }
             String standard = BMICalculator.STANDARD_WHO.equals(user.getBmiStandard())
                     ? getString(R.string.home_bmi_standard_who)
                     : getString(R.string.home_bmi_standard_asian);
@@ -148,7 +152,7 @@ public class HomeFragment extends Fragment {
                         + (next.medicine.getDosage() == null ? "" : next.medicine.getDosage()));
         int total = new vn.edu.tdmu.vita.database.WaterDao(requireContext()).getDailyTotal(owner,
                 vn.edu.tdmu.vita.utils.DateTimeUtils.getTodayDate());
-        int goal = vn.edu.tdmu.vita.utils.HydrationGoal.forUserGoal(user.getWaterGoalMl());
+        int goal = vn.edu.tdmu.vita.utils.HydrationGoal.daily(requireContext(), user);
         ((TextView) requireView().findViewById(R.id.tv_home_water_progress)).setText(String.format(Locale.getDefault(), "%,d", total));
         ((TextView) requireView().findViewById(R.id.tv_home_water_goal)).setText(getString(R.string.figma_home_goal, goal, Math.max(0, goal - total)));
         android.widget.ProgressBar progress = requireView().findViewById(R.id.pb_home_water);
