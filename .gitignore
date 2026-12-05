@@ -45,7 +45,8 @@ Thumbs.db
 /.audit-cache/
 /opencode.json
 
-# Publish only the Android application project.
+# Publish the Android application project and its demo video.
 /*
 !/.gitignore
 !/Vita_Project/
+!/Video_demo/
