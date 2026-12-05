@@ -44,3 +44,8 @@ Thumbs.db
 
 /.audit-cache/
 /opencode.json
+
+# Publish only the Android application project.
+/*
+!/.gitignore
+!/Vita_Project/
